@@ -778,17 +778,23 @@ footer {
 }
 
 @media (max-width: 900px) {
-  /* Prevent background splotches from overflowing mobile canvas */
+  /* Scale ambient splotches proportionally for mobile viewports */
   body::before {
-    width: 300px;
-    height: 300px;
-    left: -50px;
+    width: 280px;
+    height: 280px;
+    top: -40px;
+    left: -40px;
+    /* Increased alpha from 0.15 to 0.35 so it pops on mobile */
+    background: radial-gradient(circle, rgba(181, 105, 199, 0.35) 0%, rgba(252, 252, 253, 0) 70%);
   }
 
   body::after {
-    width: 350px;
-    height: 350px;
-    right: -50px;
+    width: 300px;
+    height: 300px;
+    top: 30%;
+    right: -40px;
+    /* Increased alpha from 0.10 to 0.25 */
+    background: radial-gradient(circle, rgba(99, 102, 241, 0.25) 0%, rgba(252, 252, 253, 0) 70%);
   }
 
   nav {
