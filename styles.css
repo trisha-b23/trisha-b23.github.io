@@ -73,6 +73,84 @@ body::after {
   right: -180px;
 }
 
+/* Section header layout with inline arrows */
+.section-header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.5rem;
+}
+
+.scroll-buttons button {
+  background: transparent;
+  border: 1px solid rgba(0, 0, 0, 0.15);
+  border-radius: 50%;
+  width: 32px;
+  height: 32px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: all 0.2s ease;
+}
+
+.scroll-buttons button:hover {
+  color: #b569c7;
+}
+
+/* Peek effect for cards on mobile */
+.exhibit-grid {
+  display: flex;
+  gap: 1rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  padding-bottom: 1rem;
+}
+
+.exhibit {
+  flex: 0 0 85%; /* Shows 85% of card so 15% of next card peeks into view on mobile */
+  scroll-snap-align: start;
+}
+
+@media (min-width: 768px) {
+  .exhibit {
+    flex: 0 0 320px; /* Restores standard width on desktop */
+  }
+}
+
+/* Subtle mobile swipe hint */
+.scroll-hint {
+  display: flex;
+  align-items: center;
+  font-weight: 600;
+  gap: 0.4rem;
+  font-size: 0.75rem;
+  color: #9442a6;
+  margin-bottom: 0.75rem;
+  opacity: 0.8;
+}
+
+.scroll-hint .hint-arrow {
+  animation: pulseRight 1.5s infinite ease-in-out;
+}
+
+@keyframes pulseRight {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(4px); }
+}
+
+@media (min-width: 768px) {
+  .scroll-hint {
+    display: none; /* Hide hint on screens that can display all cards */
+  }
+}
+/* Hide scroll controls on desktop screens where all cards fit naturally */
+@media (min-width: 768px) {
+  .scroll-buttons,
+  .scroll-hint {
+    display: none !important;
+  }
+}
+
 /* Nav stays pinned to the top of the viewport at all times, at a fixed
    height, so it never gets pushed around by wrapping links or overflow
    quirks on ancestor elements. */

@@ -147,9 +147,21 @@
 
   <section id="projects" class="reveal">
     <span class="file-tab">03</span>
-    <h2>Projects</h2>
+  
+    <div class="section-header-row">
+      <h2>Projects</h2>
+      <div class="scroll-buttons" aria-label="Project carousel navigation">
+        <button onclick="document.getElementById('projectsGrid').scrollBy({left: -320, behavior: 'smooth'})" aria-label="Scroll left">←</button>
+        <button onclick="document.getElementById('projectsGrid').scrollBy({left: 320, behavior: 'smooth'})" aria-label="Scroll right">→</button>
+      </div>
+    </div>
 
-    <div class="exhibit-grid scroll-track">
+    <div class="scroll-hint" aria-hidden="true">
+      <span>Swipe to see more</span>
+      <span class="hint-arrow">→</span>
+    </div>
+
+    <div class="exhibit-grid scroll-track" id="projectsGrid">
       <div class="exhibit">
         <p class="exhibit-title">ModelLens</p>
         <p class="exhibit-desc">Full-stack ML app that automates real-time Scikit-Learn training and inference. Parses CSV metadata to auto-generate prediction forms in real-time, deployed as a decoupled FastAPI + React architecture.</p>
