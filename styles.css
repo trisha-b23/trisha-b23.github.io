@@ -16,6 +16,7 @@
   --rule: #eceef4;
   --border-hover: #d1d5db;
   --chip-bg: #daedd8;
+  --nav-height: 58px;
 
   --font-serif: 'Georgia', serif;
   --font-sans: 'Nunito', system-ui, sans-serif;
@@ -31,6 +32,7 @@ html, body {
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: var(--nav-height);
 }
 
 body {
@@ -71,14 +73,19 @@ body::after {
   right: -180px;
 }
 
+/* Nav stays pinned to the top of the viewport at all times, at a fixed
+   height, so it never gets pushed around by wrapping links or overflow
+   quirks on ancestor elements. */
 nav {
-  position: sticky; 
-  top: 0; 
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
   z-index: 100;
   background: rgba(17, 24, 39, 0.96);
   backdrop-filter: blur(8px);
   padding: 0 clamp(1.5rem, 6vw, 5rem);
-  height: 58px;
+  height: var(--nav-height);
   display: flex; 
   align-items: center; 
   justify-content: space-between;
@@ -103,6 +110,7 @@ nav {
   letter-spacing: 0.08em;
   text-decoration: none;
   transition: all 0.2s ease;
+  flex: 0 0 auto;
 }
 
 .nav-avatar:hover {
@@ -132,10 +140,47 @@ nav {
   color: var(--paper-light);
 }
 
+/* Hamburger toggle button - hidden on desktop, shown at the mobile breakpoint */
+.nav-toggle {
+  display: none;
+  flex: 0 0 auto;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  width: 34px;
+  height: 34px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+}
+
+.nav-toggle span {
+  display: block;
+  width: 20px;
+  height: 2px;
+  background: #e5e7eb;
+  border-radius: 2px;
+  transition: transform .25s ease, opacity .2s ease;
+}
+
+.nav-toggle.active span:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.nav-toggle.active span:nth-child(2) {
+  opacity: 0;
+}
+
+.nav-toggle.active span:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
 main {
   max-width: 840px; 
   margin: 0 auto; 
-  padding: 0 clamp(1.25rem, 6vw, 2rem) 4rem;
+  padding: calc(var(--nav-height) + 2rem) clamp(1.25rem, 6vw, 2rem) 4rem;
 }
 
 section {
@@ -178,7 +223,7 @@ h2 {
 }
 
 .hero {
-  padding-top: 4rem; 
+  padding-top: 1.5rem; 
   padding-bottom: 3.5rem; 
   border-top: none;
 }
@@ -191,6 +236,8 @@ h2 {
   text-transform: uppercase; 
   margin-bottom: .8rem; 
   font-weight: 600;
+  opacity: 0;
+  animation: fadeUp .6s .1s forwards;
 }
 
 h1 {
@@ -202,8 +249,22 @@ h1 {
   color: var(--ink); 
   margin-bottom: 1.4rem;
   letter-spacing: -0.02em;
-  opacity: 0; 
-  animation: fadeUp .6s .1s forwards;
+  min-height: 1.15em;
+}
+
+/* Blinking caret next to the typed name */
+.typing-cursor {
+  display: inline-block;
+  width: 3px;
+  height: 0.85em;
+  margin-left: 4px;
+  background: var(--brand);
+  vertical-align: text-bottom;
+  animation: blink .85s step-end infinite;
+}
+
+@keyframes blink {
+  50% { opacity: 0; }
 }
 
 .hero-bio {
@@ -212,7 +273,7 @@ h1 {
   color: var(--muted); 
   margin-bottom: 2rem; 
   opacity: 0; 
-  animation: fadeUp .6s .3s forwards;
+  animation: fadeUp .6s .9s forwards;
 }
 
 .hero-bio em {
@@ -225,7 +286,7 @@ h1 {
   flex-wrap: wrap; 
   gap: .7rem; 
   opacity: 0; 
-  animation: fadeUp .6s .45s forwards;
+  animation: fadeUp .6s 1.05s forwards;
 }
 
 .btn {
@@ -240,7 +301,7 @@ h1 {
   letter-spacing: .03em;
   text-decoration: none; 
   transition: all .2s; 
-  border: 1px solid var(--navy);
+  border: 1px solid #9cafa5;
 }
 
 .btn-primary {
@@ -249,18 +310,18 @@ h1 {
 }
 
 .btn-primary:hover {
-  background: #030712; 
-  border-color: #030712; 
+  background: #97c5a8; 
+  border-color: #97c5a8; 
   transform: translateY(-1px);
 }
 
 .btn-outline {
-  color: var(--navy); 
+  color: #466c5e; 
   background: transparent;
 }
 
 .btn-outline:hover {
-  background: var(--navy); 
+  background: #97c5a8; 
   color: var(--paper-light); 
   transform: translateY(-1px);
 }
@@ -777,6 +838,50 @@ footer {
   }
 }
 
+/* Nav collapses into a hamburger + slide-down panel below this width */
+@media (max-width: 760px) {
+  .nav-toggle {
+    display: flex;
+  }
+
+  .nav-links {
+    display: none;
+    position: fixed;
+    top: var(--nav-height);
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    gap: 0;
+    background: rgba(17, 24, 39, 0.98);
+    backdrop-filter: blur(8px);
+    padding: 0.5rem 1.5rem 1.25rem;
+    border-bottom: 1px solid #00000020;
+    max-height: calc(100vh - var(--nav-height));
+    overflow-y: auto;
+  }
+
+  .nav-links.open {
+    display: flex;
+  }
+
+  .nav-links li {
+    width: 100%;
+    list-style: none;
+  }
+
+  .nav-links a {
+    display: block;
+    padding: 0.85rem 0;
+    font-size: 0.82rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  }
+
+  .nav-links li:last-child a {
+    border-bottom: none;
+  }
+}
+
 @media (max-width: 900px) {
   /* Scale ambient splotches proportionally for mobile viewports */
   body::before {
@@ -798,20 +903,7 @@ footer {
   }
 
   nav {
-    height: auto;
-    padding: 0.8rem 1.25rem;
-    flex-direction: column;
-    gap: 0.8rem;
-    align-items: center;
-  }
-
-  .nav-links {
-    justify-content: center;
-    gap: 0.75rem 1rem;
-  }
-
-  .nav-links a {
-    font-size: 0.7rem;
+    padding: 0 1.25rem;
   }
 
   .hero-id {

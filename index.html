@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>Trisha Bajpai — Personal File</title>
+<title>Trisha Bajpai - A bit about me!</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,6..96,500;1,6..96,400&family=Nunito:wght@400;500;600&display=swap" rel="stylesheet">
@@ -13,7 +13,8 @@
 
 <nav>
   <a href="#" class="nav-avatar" aria-label="Trisha Bajpai">TB</a>
-  <ul class="nav-links">
+
+  <ul class="nav-links" id="navLinks">
     <li><a href="#research-statement">Focus</a></li>
     <li><a href="#education">Education</a></li>
     <li><a href="#experience">Work</a></li>
@@ -23,13 +24,19 @@
     <li><a href="#offduty">Interests</a></li>
     <li><a href="#cv">CV</a></li>
   </ul>
+
+  <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="navLinks">
+    <span></span><span></span><span></span>
+  </button>
 </nav>
 
 <main>
 
   <section class="hero">
     <p class="hero-id">Computer Science &nbsp;·&nbsp; Virginia Tech Honors College</p>
-    <h1>Trisha Bajpai</h1>
+    <h1 class="typing-name" aria-label="Trisha Bajpai">
+      <span id="typingText"></span><span class="typing-cursor" aria-hidden="true"></span>
+    </h1>
     <p class="hero-bio">
       Hello! I’m a senior at Virginia Tech studying computer science, focused on building secure full-stack systems and ML-driven applications. I work on two overlapping problems: getting language models to explain <em>why</em> they made a decision (in addition to the outcome), and building the infrastructure that keeps systems secure while they do it. Outside of that, I paint, photograph, and read more than I'd like to admit.
     </p>
@@ -244,7 +251,7 @@
     <p class="section-sub">a few things I like to do with my free time</p>
 
     <div class="offduty-row scroll-track">
-      <span class="offduty-pill">Art — <a href="https://trishabajpai01.wixsite.com/artportfolio" target="_blank" rel="noopener">Portfolio</a></span>
+      <span class="offduty-pill">Art - <a href="https://trishabajpai01.wixsite.com/artportfolio" target="_blank" rel="noopener">Portfolio</a></span>
       <span class="offduty-pill">English Classic Literature</span>
       <span class="offduty-pill">Wildlife Photography</span>
       <span class="offduty-pill">Chess</span>
@@ -256,7 +263,7 @@
     <h2>Curriculum Vitae</h2>
     <div class="file-viewer">
       <div class="file-toolbar">
-        <span>Trisha Bajpai — CV</span>
+        <span>Trisha Bajpai - CV</span>
         <a href="./Media/Trisha_Bajpai_CV.pdf" download>Download PDF ↓</a>
       </div>
       <iframe src="./Media/Trisha_Bajpai_CV.pdf" title="Trisha Bajpai CV"></iframe>
@@ -268,11 +275,52 @@
 <footer>© 2026 Trisha Bajpai</footer>
 
 <script>
+  // Scroll-triggered section reveals
   const revealEls = document.querySelectorAll('.reveal');
   const io = new IntersectionObserver((entries) => {
     entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
   }, { threshold: 0.12 });
   revealEls.forEach(el => io.observe(el));
+
+  // Hamburger nav toggle
+  const navToggle = document.getElementById('navToggle');
+  const navLinks = document.getElementById('navLinks');
+
+  navToggle.addEventListener('click', () => {
+    const isOpen = navLinks.classList.toggle('open');
+    navToggle.classList.toggle('active', isOpen);
+    navToggle.setAttribute('aria-expanded', String(isOpen));
+  });
+
+  navLinks.querySelectorAll('a').forEach((link) => {
+    link.addEventListener('click', () => {
+      navLinks.classList.remove('open');
+      navToggle.classList.remove('active');
+      navToggle.setAttribute('aria-expanded', 'false');
+    });
+  });
+
+  // Typewriter effect for the hero name
+  (function typeName() {
+    const el = document.getElementById('typingText');
+    const text = 'Trisha Bajpai';
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (prefersReducedMotion) {
+      el.textContent = text;
+      return;
+    }
+
+    let i = 0;
+    function step() {
+      el.textContent = text.slice(0, i);
+      i++;
+      if (i <= text.length) {
+        setTimeout(step, 85);
+      }
+    }
+    step();
+  })();
 </script>
 
 </body>
