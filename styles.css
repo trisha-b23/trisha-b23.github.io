@@ -81,18 +81,45 @@ body::after {
   margin-bottom: 0.5rem;
 }
 
-.scroll-buttons button {
-  background: transparent;
-  border: 1px solid rgba(0, 0, 0, 0.15);
-  border-radius: 50%;
-  width: 32px;
-  height: 32px;
-  cursor: pointer;
-  font-size: 0.9rem;
-  transition: all 0.2s ease;
+/* Container alignment */
+.scroll-buttons {
+  display: flex;
+  align-items: center;
+  gap: 6px;
 }
 
-.scroll-buttons button:hover {
+/* Fixed, uniform circle buttons on mobile */
+.scroll-buttons button {
+  /* Prevents mobile browsers from squishing or altering the button */
+  appearance: none;
+  -webkit-appearance: none;
+  flex-shrink: 0;
+  
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  margin: 0;
+  
+  /* Center the arrow glyph cleanly */
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  
+  background: transparent;
+  border: 1px solid rgba(0, 0, 0, 0.18);
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 0.9rem;
+  color: inherit;
+  transition: all 0.2s ease;
+  
+  /* Prevents tap highlight gray box on iOS */
+  -webkit-tap-highlight-color: transparent; 
+}
+
+.scroll-buttons button:hover,
+.scroll-buttons button:active {
   color: #b569c7;
 }
 
