@@ -8,18 +8,19 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
-
 </head>
 <body>
 
 <nav>
   <a class="nav-name" href="#">Trisha Bajpai</a>
   <ul class="nav-links">
+    <li><a href="#research-statement">Focus</a></li>
     <li><a href="#education">Education</a></li>
     <li><a href="#experience">Work</a></li>
     <li><a href="#projects">Projects</a></li>
-    <li><a href="#skills">Skills</a></li>
     <li><a href="#briefings">Conferences</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#offduty">Interests</a></li>
     <li><a href="#cv">CV</a></li>
   </ul>
 </nav>
@@ -36,6 +37,27 @@
       <a class="btn btn-primary" href="mailto:trisha.bajpai.01@gmail.com">Get in touch</a>
       <a class="btn btn-outline" href="https://github.com/trisha-b23" target="_blank" rel="noopener">GitHub ↗</a>
       <a class="btn btn-outline" href="https://linkedin.com/in/trisha-bajpai" target="_blank" rel="noopener">LinkedIn ↗</a>
+    </div>
+  </section>
+
+  <!-- Research Statement with Seamless Inline Expand -->
+  <section id="research-statement" class="reveal">
+    <span class="file-tab">00</span>
+    <h2>Research Focus</h2>
+    <div class="research-box">
+      <p class="research-preview">
+        Most moderation and evaluation systems output a binary decision: flag content, or do not. This indicates that a model made a judgment, but reveals nothing about why. Outcome accuracy alone is an incomplete way to evaluate model trustworthiness, as language models frequently arrive at correct labels through hallucinated intermediate steps.
+      </p>
+      
+      <details class="research-details">
+        <summary><span class="read-more-btn">Read full research statement ↓</span></summary>
+        <div class="research-content">
+          <p>In my research at Virginia Tech's IDEEAS Lab under Dr. Andrew Katz, I focus on evaluating whether reasoning-focused language models extract the actual decision points underlying a piece of text, and whether their stated reasoning reflects the source material or merely arrives at a plausible answer.</p>
+          <p>My work at the Virginia Cyber Range reinforced that security and verification belong in the system layer rather than as a filter bolted on afterward. I view model trustworthiness through the same lens. A label without a traceable reasoning chain is just another binary output, and my goal is to build systems that verify the reasoning itself.</p>
+          <p>Looking toward graduate study, I want to apply structural evaluation to real-time manipulation detection by evaluating messages alongside their prior dialogue context rather than in isolation. Manipulation rarely relies on explicit keywords; harm often emerges through the sequence of exchanges. Instead of relying on massive datasets or snapshot classifiers, I aim to build lightweight verification frameworks that check whether a model's explained reasoning across a short window of prior dialogue actually supports its flag.</p>
+          <span class="read-less-btn" onclick="this.closest('details').removeAttribute('open')">Show less ↑</span>
+        </div>
+      </details>
     </div>
   </section>
 
@@ -61,7 +83,7 @@
         </div>
       </div>
       <p class="coursework-title">Coursework</p>
-      <div class="course-row">
+      <div class="scroll-track course-row">
         <span class="course-chip">Computer Systems</span>
         <span class="course-chip">Machine Learning</span>
         <span class="course-chip">Data Structures &amp; Algorithms</span>
@@ -73,7 +95,7 @@
       </div>
       <p class="coursework-title">Honors</p>
       <div class="course-row">
-        <span class="course-chip">Honors College — Inducted 2024</span>
+        <span class="course-chip">Honors College - Inducted 2024</span>
         <span class="course-chip">Dean's List × 6</span>
       </div>
     </div>
@@ -85,18 +107,18 @@
 
     <div class="log">
       <div class="log-item">
-        <p class="log-date">May 2026 — Present</p>
+        <p class="log-date">May 2026 - Present</p>
         <p class="log-role">Software Development Intern</p>
         <p class="log-org">Virginia Cyber Range</p>
         <ul class="log-desc">
-          <li>Architecting cloud-native software for national-scale cybersecurity infrastructure, serving both Virginia Cyber Range and the U.S. Cyber Range national platform.</li>
+          <li>Developing cloud-native software for national-scale cybersecurity infrastructure, serving both Virginia Cyber Range and the U.S. Cyber Range national platform.</li>
           <li>Deployed a privilege-based read-only environment feature to production, restricting copying for standard users while preserving admin sharing capabilities.</li>
-          <li>Leading frontend modernization — Vue 2 to Vue 3, Webpack to Vite, Vuex to Pinia — across a large-scale production codebase.</li>
+          <li>Leading frontend modernization - Vue 2 to Vue 3, Webpack to Vite, Vuex to Pinia - across a large-scale production codebase.</li>
           <li>Building high-throughput REST APIs with Node.js and TypeScript on Docker and a microservices architecture.</li>
         </ul>
       </div>
       <div class="log-item">
-        <p class="log-date">Fall 2025 — Present</p>
+        <p class="log-date">Fall 2025 - Present</p>
         <p class="log-role">Undergraduate AI Researcher</p>
         <p class="log-org">Virginia Tech IDEEAS Lab · Dr. Andrew Katz</p>
         <ul class="log-desc">
@@ -110,7 +132,7 @@
         <p class="log-org">Open-Source Search Engine · 15-person team</p>
         <ul class="log-desc">
           <li>Provisioned and configured VMs to host distributed backend infrastructure for a 15-person cross-functional team.</li>
-          <li>Designed data storage architecture using MongoDB and SQL — schema, indexing, and data modeling for search index and document data.</li>
+          <li>Designed data storage architecture using MongoDB and SQL - schema, indexing, and data modeling for search index and document data.</li>
         </ul>
       </div>
     </div>
@@ -120,7 +142,7 @@
     <span class="file-tab">03</span>
     <h2>Projects</h2>
 
-    <div class="exhibit-grid">
+    <div class="exhibit-grid scroll-track">
       <div class="exhibit">
         <p class="exhibit-title">ModelLens</p>
         <p class="exhibit-desc">Full-stack ML app that automates real-time Scikit-Learn training and inference. Parses CSV metadata to auto-generate prediction forms in real-time, deployed as a decoupled FastAPI + React architecture.</p>
@@ -139,7 +161,7 @@
 
       <div class="exhibit">
         <p class="exhibit-title">CS 3724 HCI Research Project - Context-Aware Friction Introduction (CAFI)</p>
-        <p class="exhibit-desc">Paired a systematic literature review with semi-structured interviews to study how algorithmic feed design erodes user autonomy, then mapped the manipulative patterns against a dark-pattern taxonomy. Proposed CAFI — an intervention that reads real-time behavioral signals and interrupts manipulative engagement loops before harm occurs.</p>
+        <p class="exhibit-desc">Paired a systematic literature review with semi-structured interviews to study how algorithmic feed design erodes user autonomy, then mapped the manipulative patterns against a dark-pattern taxonomy. Proposed CAFI - an intervention that reads real-time behavioral signals and interrupts manipulative engagement loops before harm occurs.</p>
         <div class="exhibit-tags">
           <span class="exhibit-chip">HCI</span>
           <span class="exhibit-chip">Research</span>
@@ -152,11 +174,37 @@
     </div>
   </section>
 
-  <section id="skills" class="reveal">
+    <section id="briefings" class="reveal">
     <span class="file-tab">04</span>
+    <h2>Conferences</h2>
+
+    <div class="briefing-list">
+      <div class="briefing">
+        <p class="briefing-title">Representative &amp; Host - 9th Annual Virginia Cybersecurity Education Conference</p>
+        <p class="briefing-meta">Alexandria, VA &nbsp;·&nbsp; July 2026</p>
+        <p class="briefing-desc">Represented the Virginia Cyber Range, engaging with educators on cybersecurity infrastructure.</p>
+        
+        <div class="linkedin-preview-container">
+          <iframe 
+            src="https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7483977793014267904" 
+            height="380" 
+            width="100%" 
+            frameborder="0" 
+            allowfullscreen="" 
+            title="Embedded LinkedIn Post">
+          </iframe>
+        </div>
+
+        <a class="briefing-link" href="https://www.linkedin.com/posts/trisha-bajpai_vacybereducon26-cybersecurity-cybereducation-ugcPost-7483977793014267904-lPz5/?utm_source=share&utm_medium=member_desktop&rcm=ACoAAEgXrE8BMNgIxbNmCLhh5O_AdJhh_907S48" target="_blank" rel="noopener">View on LinkedIn ↗</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills" class="reveal">
+    <span class="file-tab">05</span>
     <h2>Technical Skills</h2>
 
-    <div class="profile-grid">
+    <div class="profile-grid scroll-track">
       <div class="index-card">
         <p class="index-card-title">Languages</p>
         <div class="chip-row">
@@ -190,26 +238,12 @@
     </div>
   </section>
 
-  <section id="briefings" class="reveal">
-    <span class="file-tab">05</span>
-    <h2>Conferences</h2>
-
-    <div class="briefing-list">
-      <div class="briefing">
-        <p class="briefing-title">Representative &amp; Host — 9th Annual Virginia Cybersecurity Education Conference</p>
-        <p class="briefing-meta">Alexandria, VA &nbsp;·&nbsp; July 2026</p>
-        <p class="briefing-desc">Represented the Virginia Cyber Range, engaging with educators on cybersecurity infrastructure.</p>
-        <a class="briefing-link" href="https://www.linkedin.com/posts/trisha-bajpai_vacybereducon26-cybersecurity-cybereducation-ugcPost-7483977793014267904-lPz5/?utm_source=share&utm_medium=member_desktop&rcm=ACoAAEgXrE8BMNgIxbNmCLhh5O_AdJhh_907S48" target="_blank" rel="noopener">View LinkedIn Post ↗</a>
-      </div>
-    </div>
-  </section>
-
   <section id="offduty" class="reveal">
     <span class="file-tab">06</span>
-    <h2>Interests</h2>
+    <h2>Interests/Hobbies</h2>
     <p class="section-sub">a few things I like to do with my free time</p>
 
-    <div class="offduty-row">
+    <div class="offduty-row scroll-track">
       <span class="offduty-pill">Art — <a href="https://trishabajpai01.wixsite.com/artportfolio" target="_blank" rel="noopener">Portfolio</a></span>
       <span class="offduty-pill">English Classic Literature</span>
       <span class="offduty-pill">Wildlife Photography</span>
