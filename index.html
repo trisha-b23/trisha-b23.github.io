@@ -1,486 +1,245 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Trisha Bajpai</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,600;1,300;1,600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
-  <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Trisha Bajpai — Personal File</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
 
-    :root {
-      --cream: #fcf9f4;
-      --ink: #35373e;
-      --muted: #695669;
-      --accent: #845b87;
-      --rule: #b8a2b5;
-      --card: #e4d7dd;
-      --display: 'Open Sans';
-      --serif: 'Open Sans';
-      --sans: 'DM Sans', sans-serif;
-    }
-
-    html { scroll-behavior: smooth; }
-
-    body {
-      background: var(--cream);
-      color: var(--ink);
-      font-family: var(--sans);
-      font-size: 16px;
-      line-height: 1.65;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    /* ── NAV ── */
-    nav {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      background: rgba(113, 63, 123, 0.92);
-      backdrop-filter: blur(12px);
-      padding: 0 clamp(1.5rem, 6vw, 5rem);
-      height: 60px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-    .nav-name {
-      font-family: var(--display);
-      font-weight: 300;
-      font-size: 1.3rem;
-      letter-spacing: 0.01em;
-      color: var(--cream);
-      text-decoration: none;
-    }
-    .nav-links { display: flex; gap: 2rem; list-style: none; }
-    .nav-links a {
-      font-size: 0.82rem;
-      font-weight: 500;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--cream);
-      text-decoration: none;
-      transition: color 0.2s;
-    }
-    .nav-links a:hover { color: var(--accent); }
-
-    /* ── LAYOUT ── */
-    main { max-width: 860px; margin: 0 auto; padding: clamp(3rem, 8vw, 6rem) clamp(1.5rem, 6vw, 2rem); }
-
-    section { padding: 4rem 0; border-top: 1px solid var(--rule); }
-    section:first-child { border-top: none; padding-top: 0; }
-
-    /* ── HERO ── */
-    .hero { padding-bottom: 4rem; }
-    .hero-eyebrow {
-      font-size: 0.78rem;
-      font-weight: 500;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--accent);
-      margin-bottom: 1rem;
-      opacity: 0;
-      animation: fadeUp 0.6s 0.1s forwards;
-    }
-    h1 {
-      font-family: var(--display);
-      font-size: clamp(3rem, 8vw, 5.5rem);
-      font-weight: 300;
-      line-height: 0.95;
-      letter-spacing: -0.01em;
-      color: var(--ink);
-      margin-bottom: 1.5rem;
-      opacity: 0;
-      animation: fadeUp 0.6s 0.2s forwards;
-    }
-    h1 em {
-      font-style: italic;
-      font-weight: 300;
-      color: var(--accent);
-    }
-    .hero-bio {
-      max-width: 560px;
-      font-size: 1.05rem;
-      font-weight: 300;
-      color: var(--muted);
-      margin-bottom: 2rem;
-      opacity: 0;
-      animation: fadeUp 0.6s 0.35s forwards;
-    }
-    .hero-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.75rem;
-      opacity: 0;
-      animation: fadeUp 0.6s 0.5s forwards;
-    }
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.4rem;
-      padding: 0.55rem 1.25rem;
-      border-radius: 2px;
-      font-size: 0.82rem;
-      font-weight: 500;
-      letter-spacing: 0.04em;
-      text-decoration: none;
-      transition: all 0.2s;
-      cursor: pointer;
-      border: none;
-    }
-    .btn-primary {
-      background: var(--ink);
-      color: var(--cream);
-    }
-    .btn-primary:hover { background: var(--accent); }
-    .btn-outline {
-      border: 1.5px solid var(--rule);
-      color: var(--muted);
-      background: transparent;
-    }
-    .btn-outline:hover { border-color: var(--ink); color: var(--ink); }
-
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(18px); }
-      to   { opacity: 1; transform: translateY(0); }
-    }
-
-    /* ── SECTION HEADINGS ── */
-    .section-label {
-      font-size: 0.98rem;
-      font-weight: 600;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--accent);
-      margin-bottom: 2rem;
-    }
-    h2 {
-      font-family: var(--serif);
-      font-size: 2rem;
-      line-height: 1.15;
-      color: var(--ink);
-      margin-bottom: 0.4rem;
-    }
-
-    /* ── EXPERIENCE ── */
-    .exp-list { display: flex; flex-direction: column; gap: 2.5rem; margin-top: 2rem; }
-    .exp-item {
-      display: grid;
-      grid-template-columns: 140px 1fr;
-      gap: 0 2rem;
-    }
-    .exp-date {
-      font-size: 0.78rem;
-      font-weight: 400;
-      color: var(--muted);
-      padding-top: 0.25rem;
-      letter-spacing: 0.02em;
-    }
-    .exp-role {
-      font-family: var(--serif);
-      font-size: 1.15rem;
-      margin-bottom: 0.2rem;
-      color: var(--ink);
-    }
-    .exp-org {
-      font-size: 0.85rem;
-      font-weight: 500;
-      color: var(--accent);
-      margin-bottom: 0.6rem;
-      letter-spacing: 0.02em;
-    }
-    .exp-desc {
-      font-size: 0.9rem;
-      font-weight: 300;
-      color: var(--muted);
-    }
-    .exp-desc li { margin-bottom: 0.3rem; margin-left: 1rem; }
-
-    /* ── PROJECTS ── */
-    .project-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-      gap: 1.25rem;
-      margin-top: 2rem;
-    }
-    .project-card {
-      background: var(--card);
-      border: 0px solid var(--rule);
-      padding: 1.5rem;
-      border-radius: 2px;
-      transition: border-color 0.2s, box-shadow 0.2s;
-    }
-    .project-card:hover {
-      border-color: var(--accent);
-      box-shadow: 0 4px 24px rgba(0,0,0,0.06);
-    }
-    .project-title {
-      font-family: var(--serif);
-      font-size: 1.1rem;
-      margin-bottom: 0.5rem;
-    }
-    .project-desc {
-      font-size: 0.87rem;
-      font-weight: 300;
-      color: var(--muted);
-      margin-bottom: 1rem;
-      line-height: 1.55;
-    }
-    .project-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
-    .tag {
-      font-size: 0.7rem;
-      font-weight: 500;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      background: var(--rule);
-      border: 0px solid var(--rule);
-      color: var(--cream);
-      padding: 0.2rem 0.55rem;
-      border-radius: 1px;
-    }
-
-    .project-links { display: flex; gap: 1rem; margin-top: 1rem; }
-    .project-links a {
-      font-size: 0.78rem;
-      font-weight: 500;
-      letter-spacing: 0.04em;
-      color: var(--accent);
-      text-decoration: none;
-      transition: opacity 0.2s;
-    }
-    .project-links a:hover { opacity: 0.7; }
-
-    /* ── SKILLS ── */
-    .skills-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-      gap: 2rem;
-      margin-top: 2rem;
-    }
-    .skill-group-title {
-      font-size: 0.72rem;
-      font-weight: 500;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--ink);
-      margin-bottom: 0.75rem;
-      padding-bottom: 0.5rem;
-      border-bottom: 1px solid var(--rule);
-    }
-    .skill-list {
-      list-style: none;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.35rem;
-    }
-    .skill-list li {
-      font-size: 0.85rem;
-      font-weight: 300;
-      color: var(--muted);
-    }
-    .skill-list li:not(:last-child)::after { content: ','; }
-
-    /* ── EDUCATION ── */
-    .edu-block { margin-top: 2rem; }
-    .edu-school { font-family: var(--serif); font-size: 1.4rem; margin-bottom: 0.25rem; }
-    .edu-degree { font-size: 0.95rem; color: var(--muted); font-weight: 300; margin-bottom: 0.75rem; }
-    .edu-honors { display: flex; flex-wrap: wrap; gap: 0.5rem; }
-    .honor-badge {
-      font-size: 0.75rem;
-      font-weight: 500;
-      letter-spacing: 0.04em;
-      background: var(--cream);
-      border: 1px solid var(--rule);
-      color: var(--muted);
-      padding: 0.25rem 0.7rem;
-      border-radius: 1px;
-    }
-
-    /* ── RESUME ── */
-    .resume-viewer {
-      margin-top: 2rem;
-      border: 0px solid var(--rule);
-      border-radius: 2px;
-      overflow: hidden;
-      background: var(--card);
-    }
-    .resume-toolbar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0.65rem 1rem;
-      background: var(--cream);
-      border-bottom: 0px solid var(--rule);
-    }
-    .resume-toolbar span {
-      font-size: 0.78rem;
-      font-weight: 500;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: var(--muted);
-    }
-    .resume-toolbar a {
-      font-size: 0.78rem;
-      font-weight: 500;
-      color: var(--accent);
-      text-decoration: none;
-      letter-spacing: 0.04em;
-      transition: opacity 0.2s;
-    }
-    .resume-toolbar a:hover { opacity: 0.7; }
-    .resume-viewer iframe {
-      display: block;
-      width: 100%;
-      height: 780px;
-      border: none;
-    }
-
-    /* ── FOOTER ── */
-    footer {
-      text-align: center;
-      padding: 2rem;
-      font-size: 0.78rem;
-      color: var(--rule);
-      border-top: 0px solid var(--rule);
-    }
-
-    /* ── RESPONSIVE ── */
-    @media (max-width: 600px) {
-      .exp-item { grid-template-columns: 1fr; }
-      .exp-date { margin-bottom: 0.25rem; }
-      .nav-links { gap: 1.25rem; }
-    }
-  </style>
 </head>
 <body>
 
-  <nav>
-    <a class="nav-name" href="#">Trisha Bajpai</a>
-    <ul class="nav-links">
-      <li><a href="#experience">Work</a></li>
-      <li><a href="#projects">Projects</a></li>
-      <li><a href="#education">Education</a></li>
-      <li><a href="#resume">Resume</a></li>
-    </ul>
-  </nav>
+<nav>
+  <a class="nav-name" href="#">Trisha Bajpai</a>
+  <ul class="nav-links">
+    <li><a href="#education">Education</a></li>
+    <li><a href="#experience">Work</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#briefings">Conferences</a></li>
+    <li><a href="#cv">CV</a></li>
+  </ul>
+</nav>
 
-  <main>
+<main>
 
-    <!-- HERO -->
-    <section class="hero">
-      <p class="hero-eyebrow">CS @ Virginia Tech &nbsp;·&nbsp; Graduating Dec 2026</p>
-      <h1>Trisha<br><em>Bajpai</em></h1>
-      <p class="hero-bio">
-        Hello! I’m a senior at Virginia Tech studying computer science, focused on building full-stack systems and ML-driven applications. I’m especially interested in how LLMs can model human decisions and power more intuitive software.
-      </p>
-      <div class="hero-links">
-        <a class="btn btn-primary" href="mailto:trisha.bajpai.01@gmail.com">Get in touch</a>
-        <a class="btn btn-outline" href="https://github.com/trisha-b23" target="_blank" rel="noopener">GitHub ↗</a>
-        <a class="btn btn-outline" href="https://linkedin.com/in/trisha-bajpai" target="_blank" rel="noopener">LinkedIn ↗</a>
-      </div>
-    </section>
+  <section class="hero">
+    <p class="hero-id">Computer Science &nbsp;·&nbsp; Virginia Tech Honors College</p>
+    <h1>Trisha Bajpai</h1>
+    <p class="hero-bio">
+      Hello! I’m a senior at Virginia Tech studying computer science, focused on building secure full-stack systems and ML-driven applications. I work on two overlapping problems: getting language models to explain <em>why</em> they made a decision (in addition to the outcome), and building the infrastructure that keeps systems secure while they do it. Outside of that, I paint, photograph, and read more than I'd like to admit.
+    </p>
+    <div class="hero-links">
+      <a class="btn btn-primary" href="mailto:trisha.bajpai.01@gmail.com">Get in touch</a>
+      <a class="btn btn-outline" href="https://github.com/trisha-b23" target="_blank" rel="noopener">GitHub ↗</a>
+      <a class="btn btn-outline" href="https://linkedin.com/in/trisha-bajpai" target="_blank" rel="noopener">LinkedIn ↗</a>
+    </div>
+  </section>
 
-    <!-- EXPERIENCE -->
-    <section id="experience">
-      <p class="section-label">Experience</p>
-      <div class="exp-list">
+  <section id="education" class="reveal">
+    <span class="file-tab">01</span>
+    <h2>Education</h2>
 
-        <div class="exp-item">
-          <span class="exp-date">May 2026</span>
-          <div>
-            <p class="exp-role">Software Developer Intern (Incoming)</p>
-            <p class="exp-org">Virginia Cyber Range</p>
-            <ul class="exp-desc">
-              <li>Selected to design software components for national-scale cybersecurity infrastructure and virtualization tools.</li>
-              <li>Will apply full-stack skills (Node.js, TypeScript, REST APIs) to reactive web apps with Docker and microservices.</li>
-            </ul>
-          </div>
+    <div class="record">
+      <div class="record-top">
+        <div>
+          <p class="record-school">Virginia Tech</p>
+          <p class="record-degree">B.S. Computer Science &nbsp;·&nbsp; Honors College &nbsp;·&nbsp; Expected Dec 2026</p>
         </div>
-
-        <div class="exp-item">
-          <span class="exp-date">Fall 2025 – Present</span>
-          <div>
-            <p class="exp-role">Undergraduate AI Researcher</p>
-            <p class="exp-org">Virginia Tech IDEEAS Lab</p>
-            <ul class="exp-desc">
-              <li>Researching LLM ability to identify human decision points and causal influences within unstructured text.</li>
-              <li>Benchmarking model extractions against source data to evaluate accuracy of model-generated decision logic.</li>
-            </ul>
+        <div class="gpa-block">
+          <div class="gpa-item">
+            <p class="gpa-num">3.86</p>
+            <p class="gpa-label">Cumulative</p>
           </div>
-        </div>
-
-        <div class="exp-item">
-          <span class="exp-date">Spring 2026 – Present</span>
-          <div>
-            <p class="exp-role">Data Engineer</p>
-            <p class="exp-org">Open Source Search Engine (15-person team)</p>
-            <ul class="exp-desc">
-              <li>Provisioning and configuring VMs for distributed backend infrastructure.</li>
-              <li>Designing data storage architecture using MongoDB and SQL with optimized schema and indexing strategy.</li>
-            </ul>
+          <div class="gpa-item">
+            <p class="gpa-num">3.91</p>
+            <p class="gpa-label">In-Major</p>
           </div>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- PROJECTS -->
-    <section id="projects">
-      <p class="section-label">Projects</p>
-      <div class="project-grid">
-
-        <div class="project-card">
-          <p class="project-title">ModelLens</p>
-          <p class="project-desc">Full-stack ML app automating Scikit-Learn training and inference for regression models. Parses CSV metadata to auto-generate prediction forms with real-time results.</p>
-          <div class="project-tags">
-            <span class="tag">FastAPI</span>
-            <span class="tag">React</span>
-            <span class="tag">Scikit-Learn</span>
-            <span class="tag">Python</span>
-          </div>
-          <div class="project-links">
-            <a href="https://model-lens-one.vercel.app/" target="_blank" rel="noopener">Live App ↗</a>
-            <a href="https://github.com/trisha-b23/ModelLens" target="_blank" rel="noopener">GitHub ↗</a>
-          </div>
-        </div>
-        <video controls style="width: 100%; margin-top: 1rem; border-radius: 2px;"> <source src="ModelLens_Demo.mp4" type="video/mp4"> Your browser does not support the video tag. </video> </section>
-    </section>
-
-    <!-- EDUCATION -->
-    <section id="education">
-      <p class="section-label">Education</p>
-      <div class="edu-block">
-        <p class="edu-school">Virginia Tech</p>
-        <p class="edu-degree">B.S. Computer Science &nbsp;·&nbsp; GPA 3.86 (In-Major 3.96) &nbsp;·&nbsp; Expected Dec 2026</p>
-        <div class="edu-honors">
-          <span class="honor-badge">Honors College</span>
-          <span class="honor-badge">Dean's List × 5</span>
-          <span class="honor-badge">Data Structures & Algorithms</span>
-          <span class="honor-badge">Computer Architecture I & II</span>
-          <span class="honor-badge">Linear Algebra</span>
-          <span class="honor-badge">Cryptography</span>
-          <span class="honor-badge">Computer Systems</span>
         </div>
       </div>
-    </section>
-
-    <!-- RESUME -->
-    <section id="resume">
-      <p class="section-label">Resume</p>
-      <div class="resume-viewer">
-        <div class="resume-toolbar">
-          <span>Trisha Bajpai — Resume</span>
-          <a href="Resume.pdf" download>Download PDF ↓</a>
-        </div>
-        <iframe src="Resume.pdf" title="Trisha Bajpai Resume"></iframe>
+      <p class="coursework-title">Coursework</p>
+      <div class="course-row">
+        <span class="course-chip">Computer Systems</span>
+        <span class="course-chip">Machine Learning</span>
+        <span class="course-chip">Data Structures &amp; Algorithms</span>
+        <span class="course-chip">Computer Organization I &amp; II</span>
+        <span class="course-chip">Multivariable Calculus</span>
+        <span class="course-chip">Applied Combinatorics</span>
+        <span class="course-chip">Linear Algebra</span>
+        <span class="course-chip">Cryptography</span>
       </div>
-    </section>
+      <p class="coursework-title">Honors</p>
+      <div class="course-row">
+        <span class="course-chip">Honors College — Inducted 2024</span>
+        <span class="course-chip">Dean's List × 6</span>
+      </div>
+    </div>
+  </section>
 
-  </main>
+  <section id="experience" class="reveal">
+    <span class="file-tab">02</span>
+    <h2>Experience</h2>
 
-  <footer>© 2026 Trisha Bajpai</footer>
+    <div class="log">
+      <div class="log-item">
+        <p class="log-date">May 2026 — Present</p>
+        <p class="log-role">Software Development Intern</p>
+        <p class="log-org">Virginia Cyber Range</p>
+        <ul class="log-desc">
+          <li>Architecting cloud-native software for national-scale cybersecurity infrastructure, serving both Virginia Cyber Range and the U.S. Cyber Range national platform.</li>
+          <li>Deployed a privilege-based read-only environment feature to production, restricting copying for standard users while preserving admin sharing capabilities.</li>
+          <li>Leading frontend modernization — Vue 2 to Vue 3, Webpack to Vite, Vuex to Pinia — across a large-scale production codebase.</li>
+          <li>Building high-throughput REST APIs with Node.js and TypeScript on Docker and a microservices architecture.</li>
+        </ul>
+      </div>
+      <div class="log-item">
+        <p class="log-date">Fall 2025 — Present</p>
+        <p class="log-role">Undergraduate AI Researcher</p>
+        <p class="log-org">Virginia Tech IDEEAS Lab · Dr. Andrew Katz</p>
+        <ul class="log-desc">
+          <li>Investigating LLM capability for causal inference and decision-point extraction from unstructured natural language text.</li>
+          <li>Developing evaluation frameworks to benchmark LLM extraction logic against source data, quantitatively measuring accuracy and structural reasoning.</li>
+        </ul>
+      </div>
+      <div class="log-item">
+        <p class="log-date">Spring 2026</p>
+        <p class="log-role">Data Engineer</p>
+        <p class="log-org">Open-Source Search Engine · 15-person team</p>
+        <ul class="log-desc">
+          <li>Provisioned and configured VMs to host distributed backend infrastructure for a 15-person cross-functional team.</li>
+          <li>Designed data storage architecture using MongoDB and SQL — schema, indexing, and data modeling for search index and document data.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects" class="reveal">
+    <span class="file-tab">03</span>
+    <h2>Projects</h2>
+
+    <div class="exhibit-grid">
+      <div class="exhibit">
+        <p class="exhibit-title">ModelLens</p>
+        <p class="exhibit-desc">Full-stack ML app that automates real-time Scikit-Learn training and inference. Parses CSV metadata to auto-generate prediction forms in real-time, deployed as a decoupled FastAPI + React architecture.</p>
+        <div class="exhibit-tags">
+          <span class="exhibit-chip">FastAPI</span>
+          <span class="exhibit-chip">React</span>
+          <span class="exhibit-chip">Scikit-Learn</span>
+          <span class="exhibit-chip">Python</span>
+        </div>
+        <div class="exhibit-links">
+          <a href="https://model-lens-one.vercel.app/" target="_blank" rel="noopener">Live App ↗</a>
+          <a href="https://github.com/trisha-b23/ModelLens" target="_blank" rel="noopener">Source ↗</a>
+        </div>
+        <video controls><source src="./Media/ModelLens_Demo.mp4" type="video/mp4">Your browser does not support the video tag.</video>
+      </div>
+
+      <div class="exhibit">
+        <p class="exhibit-title">CS 3724 HCI Research Project - Context-Aware Friction Introduction (CAFI)</p>
+        <p class="exhibit-desc">Paired a systematic literature review with semi-structured interviews to study how algorithmic feed design erodes user autonomy, then mapped the manipulative patterns against a dark-pattern taxonomy. Proposed CAFI — an intervention that reads real-time behavioral signals and interrupts manipulative engagement loops before harm occurs.</p>
+        <div class="exhibit-tags">
+          <span class="exhibit-chip">HCI</span>
+          <span class="exhibit-chip">Research</span>
+          <span class="exhibit-chip">Dark Patterns</span>
+        </div>
+        <div class="exhibit-links">
+          <a href="./Media/CAFI_Paper.pdf" target="_blank" rel="noopener">Read Paper ↗</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills" class="reveal">
+    <span class="file-tab">04</span>
+    <h2>Technical Skills</h2>
+
+    <div class="profile-grid">
+      <div class="index-card">
+        <p class="index-card-title">Languages</p>
+        <div class="chip-row">
+          <span class="skill-chip">Python</span><span class="skill-chip">Java</span><span class="skill-chip">C</span><span class="skill-chip">JavaScript</span><span class="skill-chip">TypeScript</span><span class="skill-chip">SQL</span>
+        </div>
+      </div>
+      <div class="index-card">
+        <p class="index-card-title">Frameworks</p>
+        <div class="chip-row">
+          <span class="skill-chip">React</span><span class="skill-chip">Vue.js</span><span class="skill-chip">Node.js</span><span class="skill-chip">FastAPI</span><span class="skill-chip">Scikit-Learn</span>
+        </div>
+      </div>
+      <div class="index-card">
+        <p class="index-card-title">Tools &amp; Environments</p>
+        <div class="chip-row">
+          <span class="skill-chip">Git</span><span class="skill-chip">Docker</span><span class="skill-chip">Linux</span><span class="skill-chip">AWS</span><span class="skill-chip">MongoDB</span><span class="skill-chip">Vercel</span><span class="skill-chip">Render</span>
+        </div>
+      </div>
+      <div class="index-card">
+        <p class="index-card-title">AI / ML / Data</p>
+        <div class="chip-row">
+          <span class="skill-chip">LLM Workflows</span><span class="skill-chip">NLP</span><span class="skill-chip">Data Wrangling</span>
+        </div>
+      </div>
+      <div class="index-card">
+        <p class="index-card-title">Methodologies</p>
+        <div class="chip-row">
+          <span class="skill-chip">Agile / Scrum</span><span class="skill-chip">OOP</span><span class="skill-chip">Research Docs</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="briefings" class="reveal">
+    <span class="file-tab">05</span>
+    <h2>Conferences</h2>
+
+    <div class="briefing-list">
+      <div class="briefing">
+        <p class="briefing-title">Representative &amp; Host — 9th Annual Virginia Cybersecurity Education Conference</p>
+        <p class="briefing-meta">Alexandria, VA &nbsp;·&nbsp; July 2026</p>
+        <p class="briefing-desc">Represented the Virginia Cyber Range, engaging with educators on cybersecurity infrastructure.</p>
+        <a class="briefing-link" href="https://www.linkedin.com/posts/trisha-bajpai_vacybereducon26-cybersecurity-cybereducation-ugcPost-7483977793014267904-lPz5/?utm_source=share&utm_medium=member_desktop&rcm=ACoAAEgXrE8BMNgIxbNmCLhh5O_AdJhh_907S48" target="_blank" rel="noopener">View LinkedIn Post ↗</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="offduty" class="reveal">
+    <span class="file-tab">06</span>
+    <h2>Interests</h2>
+    <p class="section-sub">a few things I like to do with my free time</p>
+
+    <div class="offduty-row">
+      <span class="offduty-pill">Art — <a href="https://trishabajpai01.wixsite.com/artportfolio" target="_blank" rel="noopener">Portfolio</a></span>
+      <span class="offduty-pill">English Classic Literature</span>
+      <span class="offduty-pill">Wildlife Photography</span>
+      <span class="offduty-pill">Chess</span>
+    </div>
+  </section>
+
+  <section id="cv" class="reveal">
+    <span class="file-tab">07</span>
+    <h2>Curriculum Vitae</h2>
+    <div class="file-viewer">
+      <div class="file-toolbar">
+        <span>Trisha Bajpai — CV</span>
+        <a href="./Media/Trisha_Bajpai_CV.pdf" download>Download PDF ↓</a>
+      </div>
+      <iframe src="./Media/Trisha_Bajpai_CV.pdf" title="Trisha Bajpai CV"></iframe>
+    </div>
+  </section>
+
+</main>
+
+<footer>© 2026 Trisha Bajpai</footer>
+
+<script>
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  revealEls.forEach(el => io.observe(el));
+</script>
 
 </body>
 </html>
