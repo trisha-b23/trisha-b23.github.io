@@ -171,18 +171,8 @@ body::after {
   50% { transform: translateX(4px); }
 }
 
-@media (min-width: 768px) {
-  .scroll-hint {
-    display: none; /* Hide hint on screens that can display all cards */
-  }
-}
-/* Hide scroll controls on desktop screens where all cards fit naturally */
-@media (min-width: 768px) {
-  .scroll-buttons,
-  .scroll-hint {
-    display: none !important;
-  }
-}
+/* Arrow buttons and the swipe hint stay visible at every width because the
+   projects row always scrolls. */
 
 /* Nav stays pinned to the top of the viewport at all times, at a fixed
    height, so it never gets pushed around by wrapping links or overflow
@@ -949,8 +939,10 @@ footer {
   }
 }
 
-/* Nav collapses into a hamburger + slide-down panel below this width */
-@media (max-width: 760px) {
+/* Nav collapses into a hamburger + slide-down panel below this width.
+   Raised from 760px because the longer "Conferences & Presentations" label
+   made the full link row wrap/clip before the old breakpoint kicked in. */
+@media (max-width: 950px) {
   .nav-toggle {
     display: flex;
   }
@@ -1065,4 +1057,78 @@ footer {
   .profile-grid.scroll-track .index-card {
     width: 260px;
   }
+}
+
+/* Projects stays a horizontal carousel at every width: three 320px cards never
+   fit in the 840px content column, and the two-plus-one grid wrap looked odd.
+   Margin bleed is removed so the card track lines up with the arrow buttons. */
+#projectsGrid {
+  display: flex !important;
+  flex-wrap: nowrap !important;
+  overflow-x: auto !important;
+  scroll-snap-type: x mandatory;
+  gap: 1.2rem;
+  margin-top: .5rem;
+  margin-right: 0;
+  padding-right: 0;
+  padding-bottom: .75rem;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: var(--rule) transparent;
+}
+
+#projectsGrid > .exhibit {
+  flex: 0 0 320px !important;
+  width: 320px;
+  scroll-snap-align: start;
+}
+
+#projectsGrid::-webkit-scrollbar {
+  height: 4px;
+}
+
+#projectsGrid::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+#projectsGrid::-webkit-scrollbar-thumb {
+  background: var(--rule, #e5e7eb);
+  border-radius: 2px;
+}
+
+/* Conferences & Presentations uses the same carousel treatment as Projects:
+   fixed-width cards, snap scrolling, and the shared arrow buttons above. */
+#briefingsGrid {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
+  overflow-x: auto !important;
+  scroll-snap-type: x mandatory;
+  gap: 1.2rem;
+  margin-top: .5rem;
+  margin-right: 0;
+  padding-right: 0;
+  padding-bottom: .75rem;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: var(--rule) transparent;
+}
+
+#briefingsGrid > .briefing {
+  flex: 0 0 360px !important;
+  width: 360px;
+  scroll-snap-align: start;
+}
+
+#briefingsGrid::-webkit-scrollbar {
+  height: 4px;
+}
+
+#briefingsGrid::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+#briefingsGrid::-webkit-scrollbar-thumb {
+  background: var(--rule, #e5e7eb);
+  border-radius: 2px;
 }

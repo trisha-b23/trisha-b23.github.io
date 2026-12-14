@@ -19,7 +19,7 @@
     <li><a href="#education">Education</a></li>
     <li><a href="#experience">Work</a></li>
     <li><a href="#projects">Projects</a></li>
-    <li><a href="#briefings">Conferences</a></li>
+    <li><a href="#briefings">Conferences &amp; Presentations</a></li>
     <li><a href="#skills">Skills</a></li>
     <li><a href="#offduty">Interests</a></li>
     <li><a href="#cv">CV</a></li>
@@ -33,7 +33,7 @@
 <main>
 
   <section class="hero">
-    <p class="hero-id">Computer Science &nbsp;·&nbsp; Virginia Tech Honors College</p>
+    <p class="hero-id">Computer Science @ Virginia Tech &nbsp;</p>
     <h1 class="typing-name" aria-label="Trisha Bajpai">
       <span id="typingText"></span><span class="typing-cursor" aria-hidden="true"></span>
     </h1>
@@ -76,7 +76,7 @@
       <div class="record-top">
         <div>
           <p class="record-school">Virginia Tech</p>
-          <p class="record-degree">B.S. Computer Science &nbsp;·&nbsp; Honors College &nbsp;·&nbsp; Expected Dec 2026</p>
+          <p class="record-degree">B.S. Computer Science &nbsp;·&nbsp; Expected Dec 2026</p>
         </div>
         <div class="gpa-block">
           <div class="gpa-item">
@@ -102,7 +102,7 @@
       </div>
       <p class="coursework-title">Honors</p>
       <div class="course-row">
-        <span class="course-chip">Honors College - Inducted 2024</span>
+        <span class="course-chip">Honors College Member - Inducted 2024</span>
         <span class="course-chip">Dean's List × 6</span>
       </div>
     </div>
@@ -163,6 +163,21 @@
 
     <div class="exhibit-grid scroll-track" id="projectsGrid">
       <div class="exhibit">
+        <p class="exhibit-title">Streamlining Exam Workflows in a Computer-Based Testing Facility (CBTF)</p>
+        <p class="exhibit-desc">I was the project manager and developer for a 3-person team on this senior capstone, leading the design and delivery of an LTI-integrated exam scheduler built as an extension of the open-source EGP Broker. Instructors set exam windows, students book, cancel, and reschedule through a guided flow, and proctors check students in by ID. The scheduler scores every facility and seat to enforce capacity, hours, and SSD-certified station rules while minimizing arrival congestion and unusable gaps. Built with Nuxt.js/Vue, Nuxt Server API, Prisma, PostgreSQL, and Docker.</p>
+        <div class="exhibit-tags">
+          <span class="exhibit-chip">Nuxt.js</span>
+          <span class="exhibit-chip">Vue.js</span>
+          <span class="exhibit-chip">Prisma</span>
+          <span class="exhibit-chip">PostgreSQL</span>
+          <span class="exhibit-chip">Docker</span>
+        </div>
+        <div class="exhibit-links">
+          <a href="./Media/CBTF_Poster.pdf" target="_blank" rel="noopener">Read Poster ↗</a>
+        </div>
+      </div>
+
+      <div class="exhibit">
         <p class="exhibit-title">ModelLens</p>
         <p class="exhibit-desc">Full-stack ML app that automates real-time Scikit-Learn training and inference. Parses CSV metadata to auto-generate prediction forms in real-time, deployed as a decoupled FastAPI + React architecture.</p>
         <div class="exhibit-tags">
@@ -195,9 +210,59 @@
 
     <section id="briefings" class="reveal">
     <span class="file-tab">04</span>
-    <h2>Conferences</h2>
 
-    <div class="briefing-list">
+    <div class="section-header-row">
+      <h2>Conferences &amp; Presentations</h2>
+      <div class="scroll-buttons" aria-label="Conferences carousel navigation">
+        <button onclick="document.getElementById('briefingsGrid').scrollBy({left: -380, behavior: 'smooth'})" aria-label="Scroll left">←</button>
+        <button onclick="document.getElementById('briefingsGrid').scrollBy({left: 380, behavior: 'smooth'})" aria-label="Scroll right">→</button>
+      </div>
+    </div>
+
+    <div class="scroll-hint" aria-hidden="true">
+      <span>Swipe to see more</span>
+      <span class="hint-arrow">→</span>
+    </div>
+
+    <div class="briefing-list scroll-track" id="briefingsGrid">
+      <div class="briefing">
+        <p class="briefing-title">Presenter - Virginia Tech Undergraduate Research in Computer Science Symposium (VTURCS)</p>
+        <p class="briefing-meta">Blacksburg, VA &nbsp;·&nbsp; December 2026</p>
+        <p class="briefing-desc">Presented our senior capstone, Streamlining Exam Workflows in a Computer-Based Testing Facility (CBTF) - an LTI-integrated scheduler extending the open-source EGP Broker, with constraint-aware seat assignment across multiple facilities and SSD-certified stations.</p>
+
+        <div class="linkedin-preview-container">
+          <iframe 
+            src="https://www.linkedin.com/embed/feed/update/urn:li:activity:7534817579345833985" 
+            height="380" 
+            width="100%" 
+            frameborder="0" 
+            allowfullscreen="" 
+            title="Embedded LinkedIn Post - VTURCS">
+          </iframe>
+        </div>
+
+        <a class="briefing-link" href="https://www.linkedin.com/posts/trisha-bajpai_vturcs-virginiatech-computerscience-activity-7534817579345833985-545r" target="_blank" rel="noopener">View on LinkedIn ↗</a>
+      </div>
+
+      <div class="briefing">
+        <p class="briefing-title">Presenter - CS@VT Internship Symposium</p>
+        <p class="briefing-meta">Blacksburg, VA &nbsp;·&nbsp; September 2026</p>
+        <p class="briefing-desc">Presented my summer work as a Software Development Intern at the Virginia Cyber Range: a privilege-based read-only environment feature, a Bookmark API for saving and reusing courseware, and an ongoing frontend modernization project.</p>
+
+        <div class="linkedin-preview-container">
+          <iframe 
+            src="https://www.linkedin.com/embed/feed/update/urn:li:activity:7503653140634791936" 
+            height="380" 
+            width="100%" 
+            frameborder="0" 
+            allowfullscreen="" 
+            title="Embedded LinkedIn Post - CS@VT Internship Symposium">
+          </iframe>
+        </div>
+
+        <a class="briefing-link" href="https://www.linkedin.com/posts/trisha-bajpai_computerscience-virginiatech-virginiacyberrange-activity-7503653140634791936-0zhu" target="_blank" rel="noopener">View on LinkedIn ↗</a>
+      </div>
+
       <div class="briefing">
         <p class="briefing-title">Representative &amp; Host - 9th Annual Virginia Cybersecurity Education Conference</p>
         <p class="briefing-meta">Alexandria, VA &nbsp;·&nbsp; July 2026</p>
